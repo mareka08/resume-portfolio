@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahathi Kambham — Portfolio</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #0a0a0f;
+      --bg2:       #12121a;
+      --bg3:       #1a1a26;
+      --accent:    #7c6af7;
+      --accent2:   #a78bfa;
+      --gold:      #f0c96b;
+      --text:      #e8e6f0;
+      --muted:     #8b8aa0;
+      --border:    rgba(124,106,247,.18);
+      --radius:    14px;
+      --font:      'Inter', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Noise overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 900px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 58px;
+    }
+    .nav-brand { font-weight: 700; font-size: 1rem; color: var(--text); letter-spacing: -.3px; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .875rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 110px 0 80px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--accent2);
+    }
+    .hero-eyebrow span { width: 28px; height: 1px; background: var(--accent2); display: inline-block; }
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 800; letter-spacing: -1.5px; line-height: 1.08;
+      background: linear-gradient(135deg, #fff 40%, var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); max-width: 560px; line-height: 1.7;
+    }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      padding: 5px 14px; border-radius: 999px;
+      background: var(--bg3); border: 1px solid var(--border);
+      font-size: .78rem; font-weight: 600; color: var(--accent2);
+    }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 22px; border-radius: 9px; font-size: .875rem; font-weight: 600;
+      transition: all .2s; cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      border: 1px solid transparent;
+    }
+    .btn-primary:hover { background: var(--accent2); text-decoration: none; }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); text-decoration: none; }
+
+    /* ── Section common ── */
+    section { padding: 80px 0; }
+    .section-label {
+      font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px;
+    }
+    h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -.6px; margin-bottom: 36px; }
+    .divider { height: 1px; background: var(--border); }
+
+    /* ── Experience ── */
+    .exp-list { display: flex; flex-direction: column; gap: 28px; }
+    .exp-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 30px;
+      transition: border-color .2s, transform .2s;
+    }
+    .exp-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .exp-company { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .exp-meta { font-size: .8rem; color: var(--muted); margin-top: 3px; }
+    .exp-date { font-size: .8rem; color: var(--muted); white-space: nowrap; margin-top: 4px; }
+    .exp-role {
+      display: inline-block; margin: 10px 0 14px;
+      font-size: .8rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+      color: var(--accent2);
+    }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .exp-bullets li {
+      position: relative; padding-left: 18px;
+      font-size: .875rem; color: #c4c2d6; line-height: 1.6;
+    }
+    .exp-bullets li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--accent); font-size: .8rem;
+    }
+    .project-group { margin-top: 16px; }
+    .project-group-name {
+      font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+      color: var(--gold); margin-bottom: 10px; padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(240,201,107,.2);
+    }
+
+    /* ── Education ── */
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media(max-width:600px){ .edu-grid { grid-template-columns: 1fr; } }
+    .edu-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px 26px;
+      transition: border-color .2s;
+    }
+    .edu-card:hover { border-color: var(--accent); }
+    .edu-school { font-weight: 700; font-size: 1rem; }
+    .edu-degree { font-size: .82rem; color: var(--accent2); margin: 5px 0 10px; line-height: 1.4; }
+    .edu-years { font-size: .78rem; color: var(--muted); margin-bottom: 12px; }
+    .edu-detail { font-size: .82rem; color: #c4c2d6; margin-bottom: 6px; }
+    .edu-activities { font-size: .78rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── Skills ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+    .skill-cat {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px;
+    }
+    .skill-cat-name {
+      font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+      color: var(--accent2); margin-bottom: 14px;
+    }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 4px 12px; border-radius: 6px;
+      background: var(--bg3); border: 1px solid var(--border);
+      font-size: .78rem; color: var(--text);
+    }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      display: flex; flex-wrap: wrap; gap: 1px;
+      background: var(--border); border-radius: var(--radius);
+      overflow: hidden; border: 1px solid var(--border);
+      margin-bottom: 60px;
+    }
+    .stat {
+      flex: 1; min-width: 140px;
+      background: var(--bg2); padding: 22px 24px;
+    }
+    .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--accent2); letter-spacing: -1px; }
+    .stat-label { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── Contact ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media(max-width:560px){ .contact-grid { grid-template-columns: 1fr; } }
+    .contact-item {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 20px;
+      transition: border-color .2s;
+    }
+    .contact-item:hover { border-color: var(--accent2); }
+    .contact-icon {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: var(--bg3); display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-info { font-size: .82rem; }
+    .contact-type { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 2px; }
+    .contact-val { color: var(--text); font-weight: 500; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px; text-align: center;
+      font-size: .78rem; color: var(--muted);
+    }
+
+    /* ── Scroll fade-in ── */
+    .fade-in { opacity: 0; transform: translateY(22px); transition: opacity .55s ease, transform .55s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    @media(max-width:640px){
+      .hero { padding: 80px 0 60px; }
+      h1 { font-size: 2.2rem; }
+      .nav-links { gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav>
+  <div class="nav-inner">
+    <span class="nav-brand">Mahathi Kambham</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<div class="container">
+  <section class="hero" id="about">
+    <div class="hero-eyebrow"><span></span>Strategy · AI · Operations</div>
+    <h1>Mahathi<br>Kambham</h1>
+    <p class="hero-sub">
+      MBA candidate at The Wharton School specializing in AI &amp; Entrepreneurship.
+      Former DoorDash Strategy &amp; Operations lead and Bain consultant, now helping scale
+      AI-powered products at Safari AI. I sit at the intersection of data-driven strategy,
+      go-to-market execution, and emerging technology.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">AI &amp; Entrepreneurship</span>
+      <span class="tag">Go-to-Market Strategy</span>
+      <span class="tag">Product Operations</span>
+      <span class="tag">Financial Modeling</span>
+      <span class="tag">Data Analytics</span>
+    </div>
+    <div class="hero-cta">
+      <a href="mailto:mahathik@wharton.upenn.edu" class="btn btn-primary">Get in touch</a>
+      <a href="https://www.linkedin.com/in/mahathi-kambham/" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Stats ── -->
+  <div style="padding: 60px 0 0;">
+    <div class="stats-bar fade-in">
+      <div class="stat"><div class="stat-num">15K+</div><div class="stat-label">Restaurant locations scaled at DoorDash</div></div>
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Dashers surveyed for product roadmap</div></div>
+      <div class="stat"><div class="stat-num">4K</div><div class="stat-label">Survey respondents for Bain client strategy</div></div>
+      <div class="stat"><div class="stat-num">750</div><div class="stat-label">GMAT — 98th percentile</div></div>
+    </div>
+  </div>
+
+  <!-- ── Experience ── -->
+  <section id="experience">
+    <div class="section-label">Work Experience</div>
+    <h2>Where I've Made an Impact</h2>
+    <div class="exp-list">
+
+      <!-- Safari AI -->
+      <div class="exp-card fade-in">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Safari AI</div>
+            <div class="exp-meta">Remote</div>
+          </div>
+          <div class="exp-date">March 2026 – Present</div>
+        </div>
+        <span class="exp-role">GTM &amp; Deployment Intern</span>
+        <ul class="exp-bullets">
+          <li>Support deployment of AI-powered computer vision systems across enterprise clients — sports franchises, venues, and amusement parks — enabling real-time operational insights to improve throughput and staffing efficiency.</li>
+          <li>Lead GTM strategy for sports franchises vertical with an 8-week plan spanning market analysis, stakeholder mapping, outbound strategy, pilot design, and ROI modeling.</li>
+          <li>Design and launch AI-enabled workflows and outbound campaigns, implementing LinkedIn automation tools with CRM integration to scale enterprise pipeline generation.</li>
+          <li>Develop vertical-specific reports and stakeholder materials to support enterprise discovery and account expansion.</li>
+        </ul>
+      </div>
+
+      <!-- DoorDash -->
+      <div class="exp-card fade-in">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">DoorDash</div>
+            <div class="exp-meta">New York, NY · Dasher &amp; Logistics Org</div>
+          </div>
+          <div class="exp-date">Oct 2022 – Aug 2025</div>
+        </div>
+        <span class="exp-role">Strategy &amp; Operations Senior Associate</span>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:14px;">Partnered with DoorDash Labs on go-to-market initiatives for robotics and hardware products.</p>
+
+        <div class="project-group">
+          <div class="project-group-name">SmartScales</div>
+          <ul class="exp-bullets">
+            <li>Scaled SmartScale hardware from pilot to <strong>15K+ restaurant locations</strong> by leading deployment strategy, optimizing inventory workflows, and managing national rollout across enterprise restaurant partners.</li>
+            <li>Analyzed product performance to identify operational inefficiencies, increasing adoption by 10%.</li>
+            <li>Partnered with Product, Engineering, and Sales to develop GTM playbooks for consistent enterprise rollout across national chains.</li>
+          </ul>
+        </div>
+
+        <div class="project-group" style="margin-top:20px;">
+          <div class="project-group-name">Autonomous Deliveries</div>
+          <ul class="exp-bullets">
+            <li>Built financial models to evaluate autonomous delivery pilots, identifying 3 high-ROI markets to prioritize expansion.</li>
+            <li>Developed analytical tool to optimize hub locations based on demand density and cost-per-delivery metrics.</li>
+            <li>Presented recommendations to VP-level leadership, influencing 2025 investment decisions.</li>
+          </ul>
+        </div>
+
+        <div class="project-group" style="margin-top:20px;">
+          <div class="project-group-name">Dasher Tasks</div>
+          <ul class="exp-bullets">
+            <li>Prototyped "Dasher Tasks," a feature improving Dasher utilization and retention by identifying 5+ new gig task opportunities.</li>
+            <li>Conducted surveys with 500+ Dashers to inform product roadmap and pricing strategy.</li>
+            <li>Developed business case and rollout strategy, leading to dedicated cross-functional team allocation to scale the initiative.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bain -->
+      <div class="exp-card fade-in">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Bain &amp; Company</div>
+            <div class="exp-meta">Boston, MA</div>
+          </div>
+          <div class="exp-date">Dec 2020 – Aug 2022</div>
+        </div>
+        <span class="exp-role">Associate Consultant</span>
+        <ul class="exp-bullets">
+          <li><strong>Beverage Co. – Category Expansion:</strong> Created international expansion strategy analyzing company and global market data by geography and product category. Developed FTE projection model forecasting 6K incremental hires at $2B cost; client continued engagement for execution planning.</li>
+          <li><strong>Apparel Co. – Customer Growth:</strong> Launched 4K-respondent survey and 20+ customer interviews to segment customers. Recommendation shaped assortment, marketing, and digital product strategy.</li>
+          <li><strong>M&amp;A Diligence (Internal):</strong> Built 10-year financial model to evaluate acquisition synergies; analysis informed Bain's strategic decision not to invest.</li>
+          <li><strong>Convenience Co. – E-Commerce:</strong> Developed e-commerce growth roadmap for $20B retailer, identifying 5 high-ROI categories to expand online assortment.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Education ── -->
+  <section id="education">
+    <div class="section-label">Education</div>
+    <h2>Academic Background</h2>
+    <div class="edu-grid">
+
+      <div class="edu-card fade-in">
+        <div class="edu-school">The Wharton School</div>
+        <div style="font-size:.75rem;color:var(--muted);margin:3px 0 8px;">University of Pennsylvania · Philadelphia, PA</div>
+        <div class="edu-degree">Master of Business Administration<br>Intended Major: AI &amp; Entrepreneurship</div>
+        <div class="edu-years">2025 – 2027</div>
+        <div class="edu-detail">🏆 GMAT: 750 (98th percentile)</div>
+        <div class="edu-activities">
+          AI &amp; Analytics Club · Tech Club · Entrepreneurship Club · Retail &amp; Consumer Club · Dance Studio · Wine Club<br><br>
+          <em>Relevant Coursework:</em> Applied Machine Learning in Business, Online Business Models, Product Management, Innovation
+        </div>
+      </div>
+
+      <div class="edu-card fade-in">
+        <div class="edu-school">University of Virginia</div>
+        <div style="font-size:.75rem;color:var(--muted);margin:3px 0 8px;">Charlottesville, VA</div>
+        <div class="edu-degree">B.S., Commerce (Marketing, IT, Business Analytics) &amp; Spanish · Economics Minor</div>
+        <div class="edu-years">2016 – 2020</div>
+        <div class="edu-detail">🏆 Dean's List · GPA: 3.72</div>
+        <div class="edu-activities">
+          Smart Woman Securities (Chief Research Officer) · University Judiciary Committee (Vice Chair for Sanctions) · Virginia Case Club · Class Council · HackCville (Forge)<br><br>
+          Study abroad: Valencia · Oxford · Argentina
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Skills ── -->
+  <section id="skills">
+    <div class="section-label">Skills &amp; Tools</div>
+    <h2>What I Work With</h2>
+    <div class="skills-grid">
+
+      <div class="skill-cat fade-in">
+        <div class="skill-cat-name">Data &amp; Analytics</div>
+        <div class="skill-chips">
+          <span class="chip">SQL</span>
+          <span class="chip">Snowflake</span>
+          <span class="chip">Tableau</span>
+          <span class="chip">Alteryx</span>
+          <span class="chip">Excel Modeling</span>
+        </div>
+      </div>
+
+      <div class="skill-cat fade-in">
+        <div class="skill-cat-name">AI Tools</div>
+        <div class="skill-chips">
+          <span class="chip">ChatGPT</span>
+          <span class="chip">Claude</span>
+          <span class="chip">Prompt Engineering</span>
+          <span class="chip">Workflow Automation</span>
+        </div>
+      </div>
+
+      <div class="skill-cat fade-in">
+        <div class="skill-cat-name">Productivity &amp; PM</div>
+        <div class="skill-chips">
+          <span class="chip">JIRA</span>
+          <span class="chip">Notion</span>
+          <span class="chip">CRM Systems</span>
+          <span class="chip">LinkedIn Automation</span>
+        </div>
+      </div>
+
+      <div class="skill-cat fade-in">
+        <div class="skill-cat-name">Languages</div>
+        <div class="skill-chips">
+          <span class="chip">English (Native)</span>
+          <span class="chip">Telugu (Fluent)</span>
+          <span class="chip">Spanish (Proficient)</span>
+        </div>
+      </div>
+
+      <div class="skill-cat fade-in">
+        <div class="skill-cat-name">Strategy &amp; Ops</div>
+        <div class="skill-chips">
+          <span class="chip">GTM Strategy</span>
+          <span class="chip">Financial Modeling</span>
+          <span class="chip">Market Analysis</span>
+          <span class="chip">ROI Modeling</span>
+          <span class="chip">M&amp;A Diligence</span>
+        </div>
+      </div>
+
+      <div class="skill-cat fade-in">
+        <div class="skill-cat-name">Interests</div>
+        <div class="skill-chips">
+          <span class="chip">Golf</span>
+          <span class="chip">Fitness</span>
+          <span class="chip">Carnatic Singing</span>
+          <span class="chip">Western Singing</span>
+          <span class="chip">Sitcoms</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Contact ── -->
+  <section id="contact">
+    <div class="section-label">Contact</div>
+    <h2>Let's Connect</h2>
+    <div class="contact-grid">
+      <a href="mailto:mahathik@wharton.upenn.edu" class="contact-item fade-in" style="text-decoration:none;">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-info">
+          <div class="contact-type">Email</div>
+          <div class="contact-val">mahathik@wharton.upenn.edu</div>
+        </div>
+      </a>
+      <a href="tel:7033469094" class="contact-item fade-in" style="text-decoration:none;">
+        <div class="contact-icon">📱</div>
+        <div class="contact-info">
+          <div class="contact-type">Phone</div>
+          <div class="contact-val">703-346-9094</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/mahathi-kambham/" target="_blank" class="contact-item fade-in" style="text-decoration:none;">
+        <div class="contact-icon">🔗</div>
+        <div class="contact-info">
+          <div class="contact-type">LinkedIn</div>
+          <div class="contact-val">mahathi-kambham ↗</div>
+        </div>
+      </a>
+      <div class="contact-item fade-in">
+        <div class="contact-icon">📍</div>
+        <div class="contact-info">
+          <div class="contact-type">Based In</div>
+          <div class="contact-val">Philadelphia, PA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── Footer ── -->
+<footer>
+  <p>© 2026 Mahathi Kambham · Built with care</p>
+</footer>
+
+<script>
+  // Scroll-triggered fade-in
+  const els = document.querySelectorAll('.fade-in');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
